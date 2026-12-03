@@ -1,27 +1,41 @@
 # GoldSrc Christmas
 
 An AMX Mod X plugin that brings **Team Fortress Classic's hidden Christmas and Birthday
-modes** to Half-Life Deathmatch, Deathmatch Classic and Ricochet, gives TFC more control
-over them, and adds **snowfall** to all four games.
+modes** to Half-Life Deathmatch, Deathmatch Classic, Ricochet and Sven Co-op, gives TFC more
+control over them, and adds **snowfall** to all of them.
 
 The behaviour was reverse-engineered from TFC's own server library. See
 [docs/TFC_HOLIDAY_RE.md](docs/TFC_HOLIDAY_RE.md) for the details.
 
-| | TFC | HLDM | DMC | Ricochet |
-|---|---|---|---|---|
-| Grenades → presents | native (50%) / emulated | ✔ | ✔ | n/a |
-| Rockets → presents | ✔ (extra) | ✔ | ✔ | n/a |
-| Discs → presents | n/a | n/a | n/a | ✔ |
-| Satchel / detpack → big present | native / emulated | ✔ | n/a | n/a |
-| Gibs → presents | present shower (extra) | ✔ | ✔ | ✔ (heads) |
-| Banner + voice + party horns | native / emulated | ✔ | ✔ | ✔ |
-| `say /horn` noisemaker | ✔ | ✔ | ✔ | ✔ |
-| Snowfall | ✔ | ✔ | ✔ | ✔ |
+| | TFC | HLDM | DMC | Ricochet | Sven Co-op |
+|---|---|---|---|---|---|
+| Grenades → presents | native (50%) / emulated | ✔ | ✔ | n/a | ✔ (incl. monster grenades, classic models) |
+| Rockets / spores → presents | ✔ (extra) | ✔ | ✔ | n/a | ✔ |
+| Discs → presents | n/a | n/a | n/a | ✔ | n/a |
+| Satchel / detpack → big present | native / emulated | ✔ | n/a | n/a | ✔ |
+| Gibs → presents | present shower (extra) | ✔ | ✔ | ✔ (heads) | ✔ |
+| Banner + voice + party horns | native / emulated | ✔ | ✔ | ✔ | ✔ |
+| `say /horn` noisemaker | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Snowfall | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 Everything runs on the server. Gifts are a change of the networked model index only, so
 hitboxes, hulls and gameplay stay exactly the same. Messages are centre text, sounds are
 normal entity sounds, and snow is plain temp-entity messages. No commands are ever sent
 to clients, and nothing touches the client binaries.
+
+## Sven Co-op notes
+
+* Needs AMX Mod X **1.10 build 5490 or newer** (the first snapshots with Sven Co-op 5.26
+  gamedata) on [metamod-fallguys](https://github.com/hzqst/metamod-fallguys).
+  `liblist.gam` must have **one** `gamedll` line pointing at metamod. If the original
+  `gamedll "dlls/server.dll"` line is left in as well, metamod loads but AMXX never
+  initialises (`amxx plugins` shows 0 plugins).
+* Sven clients already have the holiday sounds; the present models and snow sprites
+  download from your FastDL like in the other games.
+* This runs alongside Sven's own Christmas event (Dec 24-27, `svencoop_event_xmas`) and
+  does not replace it.
+* Busy Sven maps can be close to the 512-model precache limit. The plugin adds 2 models
+  and 2 sprites, and only on days when a mode is active.
 
 ## Requirements
 
@@ -37,7 +51,7 @@ to clients, and nothing touches the client binaries.
    writes defaults on first start.
 3. Install the assets into each game folder:
    ```
-   python tools/install_assets.py <path>/tfc <path>/valve <path>/dmc <path>/ricochet
+   python tools/install_assets.py <path>/tfc <path>/valve <path>/dmc <path>/ricochet <path>/svencoop
    ```
    The present models (`models/presentsm.mdl`, `models/presentlg.mdl`) and holiday sounds
    (`sound/misc/b1.wav`, `b2.wav`, `party1.wav`, `party2.wav`) are Valve's TFC files, so

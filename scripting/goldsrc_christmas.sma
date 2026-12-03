@@ -46,7 +46,7 @@
 #include <gxmas_tfc_trivia>
 
 #define PLUGIN  "GoldSrc Christmas"
-#define VERSION "1.0.0"
+#define VERSION "1.1.0"
 #define AUTHOR  "AgitationSkeleton"
 
 new const MDL_PRESENT_SM[] = "models/presentsm.mdl";
@@ -57,7 +57,7 @@ new const CFG_FILE[]       = "goldsrc_christmas.cfg";
 new const BDAY_FILE[]      = "goldsrc_christmas_birthdays.ini";
 new const MSG_FILE[]       = "goldsrc_christmas_messages.ini";
 
-enum { GAME_OTHER = 0, GAME_HL, GAME_TFC, GAME_DMC, GAME_RICO, GAME_CS };
+enum { GAME_OTHER = 0, GAME_HL, GAME_TFC, GAME_DMC, GAME_RICO, GAME_CS, GAME_SVEN };
 enum { KIND_PROJ = 0, KIND_BIG, KIND_GIB, KIND_DISC };
 
 // ---------------------------------------------------------- per-mode settings
@@ -244,6 +244,7 @@ public plugin_precache()
 	else if (equali(g_szMod, "dmc"))                                   g_iGame = GAME_DMC;
 	else if (equali(g_szMod, "ricochet"))                              g_iGame = GAME_RICO;
 	else if (equali(g_szMod, "cstrike") || equali(g_szMod, "czero"))   g_iGame = GAME_CS;
+	else if (equali(g_szMod, "svencoop"))                              g_iGame = GAME_SVEN;
 	else                                                               g_iGame = GAME_OTHER;
 
 	exec_config();
@@ -748,6 +749,22 @@ build_rules()
 			// rockets are an extra: stock TFC never gift-wraps them
 			add_rule("models/rpgrocket.mdl",    KIND_PROJ);
 			// TFC player gibs are client-side: see ev_DeathMsg
+		}
+		case GAME_SVEN:
+		{
+			// Same entities as Half-Life, plus Sven's classic-mode model set and
+			// the spore launcher. Monster grunts' grenades are wrapped too.
+			add_rule("models/grenade.mdl",            KIND_PROJ);
+			add_rule("models/hlclassic/grenade.mdl",  KIND_PROJ);
+			add_rule("models/w_grenade.mdl",          KIND_PROJ, "grenade");
+			add_rule("models/hlclassic/w_grenade.mdl",KIND_PROJ, "grenade");
+			add_rule("models/rpgrocket.mdl",          KIND_PROJ, "rpg_rocket");
+			add_rule("models/hlclassic/rpgrocket.mdl",KIND_PROJ, "rpg_rocket");
+			add_rule("models/spore.mdl",              KIND_PROJ, "sporegrenade");
+			add_rule("models/w_satchel.mdl",          KIND_BIG,  "monster_satchel");
+			add_rule("models/hlclassic/w_satchel.mdl",KIND_BIG,  "monster_satchel");
+			add_rule("models/hgibs.mdl",              KIND_GIB,  "gib");
+			add_rule("models/agibs.mdl",              KIND_GIB,  "gib");
 		}
 		case GAME_CS:
 		{
