@@ -34,7 +34,7 @@ to clients, and nothing touches the client binaries.
   download from your FastDL like in the other games.
 * This runs alongside Sven's own Christmas event (Dec 24-27, `svencoop_event_xmas`) and
   does not replace it.
-* Busy Sven maps can be close to the 512-model precache limit. The plugin adds 2 models
+* Busy Sven maps can be close to the engine's model precache limit. The plugin adds 2 models
   and 2 sprites, and only on days when a mode is active.
 
 ## Requirements
